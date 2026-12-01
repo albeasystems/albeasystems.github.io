@@ -152,6 +152,11 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 .store--sm { min-height: 48px; padding: 5px 16px 5px 13px; }
 .store--sm .store__logo { width: 23px; height: 28px; }
 .store--sm .store__txt b { font-size: 1.35rem; }
+.store--xs { min-height: 46px; padding: 4px 12px 4px 10px; gap: 7px; border-radius: 10px; }
+.store--xs .store__logo { width: 19px; height: 23px; }
+.store--xs .store__txt small { font-size: 0.66rem; }
+.store--xs .store__txt b { font-size: 1.12rem; margin-top: 1px; }
+.mast__store { flex: none; }
 .store-soon { align-self: center; font-size: 1rem; color: var(--ink-soft); }
 .store-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 @media (prefers-reduced-motion: reduce) { .store { transition: none; } }
@@ -209,10 +214,14 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 }
 @media (max-width: 560px) {
   .mast__tools { display: none; }
-  .menu { margin-left: auto; }
+  .mast__store { margin-left: auto; }
+  .menu { margin-left: 0; }
   .menu__panel .btn { display: flex; }
 }
+@media (max-width: 460px) { .mast__store { padding: 0; width: 46px; justify-content: center; } .mast__store .store__txt { display: none; } .mast__store .store__logo { width: 22px; height: 27px; } }
 @media (max-width: 420px) { .brand span { font-size: 1.15rem; } .brand img { width: 36px; height: 36px; } .mast__in { gap: 10px; } }
+@media (max-width: 400px) { .brand { gap: 8px; } .brand span { font-size: 1.05rem; } .menu summary { padding: 0 10px; gap: 6px; } .mast__in { gap: 8px; } }
+@media (max-width: 350px) { .menu summary { font-size: 0; gap: 0; min-width: 46px; justify-content: center; } .menu summary svg { width: 24px; height: 24px; } }
 
 /* ---------- Ruled sheet ---------- */
 .sheet { display: grid; gap: var(--rule); background: var(--ink); border: var(--rule) solid var(--ink); }
