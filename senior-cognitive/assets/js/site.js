@@ -1,7 +1,6 @@
-/* Senior Cognitive website: three small jobs. No frameworks, no tracking.
+/* Senior Cognitive website: two small jobs. No frameworks, no tracking.
    1. Close the mobile menu.
-   2. Turn the "coming soon" buttons into App Store links once the link exists.
-   3. Validate and send the contact form. */
+   2. Validate and send the contact form. */
 (function () {
   "use strict";
 
@@ -18,7 +17,6 @@
       fail: "No se ha podido enviar. Inténtalo de nuevo en unos minutos.",
       unset: "El envío todavía no está configurado en esta página.",
       subject: "Información para un centro: ",
-      store: "Descargar en App Store",
       labels: ["Centro", "Nombre y cargo", "Correo", "Teléfono", "Personas que lo usarían", "Mensaje"]
     },
     en: {
@@ -32,7 +30,6 @@
       fail: "The message could not be sent. Please try again in a few minutes.",
       unset: "Sending is not set up on this page yet.",
       subject: "Information for a centre: ",
-      store: "Download on the App Store",
       labels: ["Centre", "Name and role", "Email", "Phone", "People who would use it", "Message"]
     }
   }[lang];
@@ -55,20 +52,7 @@
     });
   }
 
-  /* 2. App Store link: put it in <meta name="app-store-url" content="https://..."> */
-  var meta = document.querySelector('meta[name="app-store-url"]');
-  var storeUrl = meta && meta.content.trim();
-  if (storeUrl && /^https:\/\//.test(storeUrl)) {
-    document.querySelectorAll("[data-store]").forEach(function (el) {
-      var a = document.createElement("a");
-      a.href = storeUrl;
-      a.className = el.className.replace("btn--soon", "").trim();
-      a.textContent = T.store;
-      el.replaceWith(a);
-    });
-  }
-
-  /* 3. Contact form */
+  /* 2. Contact form */
   var form = document.getElementById("contacto");
   if (!form) return;
   var status = form.querySelector(".form__status");
