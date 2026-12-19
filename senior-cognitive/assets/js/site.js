@@ -1,7 +1,6 @@
-/* Senior Cognitive website: three small jobs. No frameworks, no tracking.
+/* Senior Cognitive website: two small jobs. No frameworks, no tracking.
    1. Close the mobile menu.
-   2. Explain that the Google Play app is coming soon.
-   3. Validate and send the contact form. */
+   2. Validate and send the contact form. */
 (function () {
   "use strict";
 
@@ -18,7 +17,6 @@
       fail: "No se ha podido enviar. Inténtalo de nuevo en unos minutos.",
       unset: "El envío todavía no está configurado en esta página.",
       subject: "Información para un centro: ",
-      playSoon: "La app para Android estará disponible próximamente en Google Play. Ya puedes descargarla para iPhone y iPad en el App Store.",
       labels: ["Centro", "Nombre y cargo", "Correo", "Teléfono", "Personas que lo usarían", "Mensaje"]
     },
     en: {
@@ -32,7 +30,6 @@
       fail: "The message could not be sent. Please try again in a few minutes.",
       unset: "Sending is not set up on this page yet.",
       subject: "Information for a centre: ",
-      playSoon: "The Android app is coming soon to Google Play. You can already download it for iPhone and iPad on the App Store.",
       labels: ["Centre", "Name and role", "Email", "Phone", "People who would use it", "Message"]
     }
   }[lang];
@@ -55,25 +52,7 @@
     });
   }
 
-  /* 2. Google Play badge: the Android app is not out yet, so a tap explains that */
-  var toast, toastTimer;
-  document.querySelectorAll("[data-play-soon]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (!toast) {
-        toast = document.createElement("p");
-        toast.className = "toast";
-        toast.setAttribute("role", "status");
-        document.body.appendChild(toast);
-      }
-      toast.textContent = T.playSoon;
-      void toast.offsetWidth;
-      toast.classList.add("is-on");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 5000);
-    });
-  });
-
-  /* 3. Contact form */
+  /* 2. Contact form */
   var form = document.getElementById("contacto");
   if (!form) return;
   var status = form.querySelector(".form__status");
