@@ -271,8 +271,8 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ink); color: var(--paper); font: 900 1.1rem/1.1 var(--display); }
 .bar .num { width: 2em; height: 2em; font-size: 1rem; }
 .bar .tag { margin-left: auto; }
-.mini .crop { height: clamp(120px, 12vw, 180px); overflow: hidden; background: var(--paper-deep); }
-.mini .crop img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% var(--pos, 40%); }
+.mini .crop { height: clamp(120px, 12vw, 180px); padding: 8px; background: #f7f8fa; }
+.mini .crop img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .hero__levels { grid-area: levels; display: grid; grid-template-columns: 1.5fr repeat(6, 1fr); gap: var(--rule); background: var(--ink); }
 .hero__levels > * { background: var(--paper); min-width: 0; }
 .hero__levels .lead-in { padding: 12px 18px; display: flex; align-items: center; font: 900 1.15rem/1.15 var(--display); color: var(--ink); text-decoration: none; }
@@ -290,16 +290,17 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 
 @media (max-width: 860px) {
   .hero__sheet { grid-template-columns: 1fr; grid-template-areas: "head" "shots" "minis" "levels"; }
-  .hero__shots { min-height: 400px; }
-  .hero__shots .screen { width: 56%; }
+  /* Side by side and whole: overlapped, one phone hid the other's board */
+  .hero__shots { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 14px; padding: 20px 16px; }
+  .hero__shots .screen, .hero__shots .screen:nth-child(1), .hero__shots .screen:nth-child(2) { position: static; width: 100%; }
   .hero__levels { grid-template-columns: repeat(6, 1fr); }
   .hero__levels .lead-in { grid-column: 1 / -1; }
   .lvlink { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 2px; font-size: 0.875rem; text-align: center; }
   .lvlink img { width: 34px; height: 34px; }
   .mini .crop { height: 130px; }
 }
-@media (max-width: 400px) { .lvlink { font-size: 0.8125rem; letter-spacing: -0.01em; padding-inline: 0; } }
-@media (max-width: 340px) { :root { --gutter: 10px; } .lvlink { font-size: 0.75rem; } }
+@media (max-width: 480px) { .hero__levels { grid-template-columns: repeat(3, 1fr); } .lvlink { font-size: 1rem; } }
+@media (max-width: 340px) { :root { --gutter: 10px; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero .cell, .hero .mini, .hero__levels { animation: rise 0.4s cubic-bezier(0.23, 1, 0.32, 1) both; }
@@ -361,8 +362,9 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 .cat--2 .cat__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .game { background: var(--paper); display: flex; flex-direction: column; min-width: 0; }
 .game__what { padding: 14px 18px 4px; font-size: 1.125rem; line-height: 1.4; }
-.game__shot { margin: 14px 18px 18px; aspect-ratio: 1 / 1; overflow: hidden; background: #f7f8fa; margin-top: auto; }
-.game__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* The whole board, never a crop: title, pieces and answers have to be visible for the game to make sense */
+.game__shot { width: min(100% - 36px, 320px); margin: auto auto 18px; padding-top: 14px; }
+.game__shot img { display: block; width: 100%; height: auto; background: #f7f8fa; }
 @media (max-width: 880px) {
   .cat__row, .cat--3 .cat__row, .cat--2 .cat__row {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-padding-left: 0;
@@ -480,6 +482,20 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 }
 .plan tbody tr:first-child.plan__group > th { border-top: 0; }
 .plan__note { padding: 18px clamp(20px, 3vw, 32px); background: var(--orange); color: #14223a; border-top: var(--rule) solid var(--ink); }
+
+/* What is new in Plus */
+.news { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: clamp(28px, 4vw, 52px); }
+.news__text { padding: clamp(22px, 3.4vw, 44px); display: grid; gap: 18px; align-content: center; }
+.news__text h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); font-weight: 900; }
+.news__text .facts { margin-top: 0; }
+.news__all { grid-column: 1 / -1; padding: 18px clamp(22px, 3.4vw, 44px); display: grid; gap: 8px; background: var(--field); }
+.news__ver { font-size: 1rem; color: var(--ink-soft); }
+.news__panels .panel { background: #f7f8fa; }
+@media (max-width: 900px) {
+  .news { grid-template-columns: 1fr; }
+  .news__panels > .panel { flex: 1 1 50%; }
+}
+@media (max-width: 600px) { .news__panels > .panel { flex: 0 0 82%; } }
 @media (max-width: 600px) {
   .plan { font-size: 1rem; }
   .plan th, .plan td { padding: 12px 8px; }
@@ -557,6 +573,7 @@ h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.15; }
 
 /* Utilities */
 .stack > * + * { margin-top: 18px; }
+.nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 svg.ico { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
 
@@ -564,8 +581,6 @@ svg.ico { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
   .mast, .menu, .btn { display: none !important; }
   .sec { padding-block: 24px; }
 }
-
-.cat--2 .game__shot { aspect-ratio: 1 / 1; width: min(100% - 36px, 380px); margin-inline: auto; }
 
 /* ---------- Legal and help pages (privacy, support) ---------- */
 .legal { width: min(100% - 2 * var(--gutter), 46rem); padding-block: 36px 72px; }
